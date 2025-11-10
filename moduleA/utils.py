@@ -1,2 +1,8 @@
 def clean_text(text):
-    return text.strip().lower()
+    # Custom: handle None safe
+    if text is None:
+        return ""
+    cleaned = text.strip().lower()
+    # Custom: remove extra symbols
+    cleaned = cleaned.replace("#", "").replace("@", "")
+    return cleaned
