@@ -1,0 +1,40 @@
+{
+  "file": "moduleB/processor.py",
+  "functions_modified": [
+    {
+      "name": "process_records",
+      "signature_changed": false,
+      "args_old": [
+        "records"
+      ],
+      "args_new": [
+        "records"
+      ],
+      "code_changed": true,
+      "docstring_changed": false,
+      "decorators_changed": false,
+      "old_code": "def process_records(records):\n    return [r.strip() for r in records]",
+      "new_code": "def process_records(records):\n    # Custom: remove empty strings\n    return [r.strip() for r in records if r.strip()]",
+      "semantic_summary": "**Semantic Summary**\n\n1. **Functional Changes**: The updated `process_records` function now filters out empty strings after stripping whitespace, whereas the original function only stripped whitespace from all records.\n2. **Reason for Changes**: These changes were likely made to remove unnecessary empty strings from the output, possibly to improve data quality, reduce storage requirements, or prevent downstream processing issues.\n3. **Impact**: The updated function will return a list with fewer elements if the input contains empty strings, potentially affecting downstream processing or analysis that relies on the original output. This change may improve overall data integrity but could also introduce issues if empty strings were expected or required in certain scenarios."
+    }
+  ],
+  "blocks_added": [
+    {
+      "code": "    # Custom: remove empty strings\n    return [r.strip() for r in records if r.strip()]\n",
+      "type": "block"
+    }
+  ],
+  "blocks_deleted": [
+    {
+      "code": "    return [r.strip() for r in records]\n",
+      "type": "block"
+    }
+  ],
+  "metadata": {
+    "generated_at": "2025-11-10T20:12:58.424731",
+    "baseline_branch": "baseline",
+    "custom_branch": "customized",
+    "approval_branch": "customized-changes-doc",
+    "approver_status": "pending"
+  }
+}

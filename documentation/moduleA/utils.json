@@ -1,0 +1,40 @@
+{
+  "file": "moduleA/utils.py",
+  "functions_modified": [
+    {
+      "name": "clean_text",
+      "signature_changed": false,
+      "args_old": [
+        "text"
+      ],
+      "args_new": [
+        "text"
+      ],
+      "code_changed": true,
+      "docstring_changed": false,
+      "decorators_changed": false,
+      "old_code": "def clean_text(text):\n    return text.strip().lower()",
+      "new_code": "def clean_text(text):\n    # Custom: handle None safe\n    if text is None:\n        return \"\"\n    cleaned = text.strip().lower()\n    # Custom: remove extra symbols\n    cleaned = cleaned.replace(\"#\", \"\").replace(\"@\", \"\")\n    return cleaned",
+      "semantic_summary": "**Semantic Summary**\n\n1. **Functional changes**: The `clean_text` function now handles `None` inputs, removes extra symbols (`#` and `@`), and returns an empty string instead of raising an error when `text` is `None`.\n2. **Reason for changes**: These changes might have been made to improve the function's robustness and usability, ensuring it can handle missing or malformed input data and removing unwanted characters.\n3. **Impact**: The changes enhance the function's reliability and flexibility, allowing it to process a wider range of input data without errors. The removal of extra symbols may also improve the quality of the cleaned text, making it more suitable for downstream processing or analysis. Overall, the updates make the `clean_text` function more robust and user-friendly."
+    }
+  ],
+  "blocks_added": [
+    {
+      "code": "    # Custom: handle None safe\n    if text is None:\n        return \"\"\n    cleaned = text.strip().lower()\n    # Custom: remove extra symbols\n    cleaned = cleaned.replace(\"#\", \"\").replace(\"@\", \"\")\n    return cleaned\n",
+      "type": "block"
+    }
+  ],
+  "blocks_deleted": [
+    {
+      "code": "    return text.strip().lower()\n",
+      "type": "block"
+    }
+  ],
+  "metadata": {
+    "generated_at": "2025-11-10T20:12:56.495017",
+    "baseline_branch": "baseline",
+    "custom_branch": "customized",
+    "approval_branch": "customized-changes-doc",
+    "approver_status": "pending"
+  }
+}
