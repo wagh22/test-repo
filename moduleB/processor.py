@@ -1,2 +1,4 @@
 def process_records(records):
-    return [r.strip() for r in records]
+    processed = [r.strip() for r in records]
+    # New: remove duplicates
+    return list(set(processed))

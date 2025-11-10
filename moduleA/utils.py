@@ -1,2 +1,8 @@
 def clean_text(text):
-    return text.strip().lower()
+    if not text:
+        return ""
+    text = text.strip()
+    text = text.lower()
+    # New: replace newlines
+    text = text.replace("\n", " ")
+    return text
